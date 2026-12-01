@@ -15,12 +15,16 @@
         <p>Santuário e gerenciamento de dragões</p>
     </header>
 
-    <nav>
-        <button onclick="mostrarSecao('inicio')">Início</button>
-        <button onclick="mostrarSecao('cadastro')">Cadastrar</button>
-        <button onclick="mostrarSecao('lista')">Dragões cadastrados</button>
-        <button onclick="mostrarSecao('adocao')">Disponíveis para adoção</button>
-    </nav>
+   <nav>
+    <button onclick="mostrarSecao('inicio')">Início</button>
+    <button onclick="mostrarSecao('cadastro')">Cadastrar dragão</button>
+    <button onclick="mostrarSecao('lista')">Dragões cadastrados</button>
+    <button onclick="mostrarSecao('adocao')">Adoção</button>
+    <button onclick="mostrarSecao('vacinacao')">Vacinações</button>
+    <button onclick="mostrarSecao('historico')">Histórico de vacinas</button>
+    <button onclick="mostrarSecao('proximas')">Próximas doses</button>
+    <button onclick="mostrarSecao('atrasadas')">Doses atrasadas</button>
+</nav>
 
     <main>
 
@@ -121,10 +125,67 @@
         <section id="adocao" hidden>
             <h2>Dragões disponíveis para adoção</h2>
             <div id="listaAdocao"></div>
-        </section>
+            </section>
+
+    <!-- Cadastro de vacinação -->
+<section id="vacinacao" hidden>
+    <h2>Cadastrar vacinação</h2>
+
+    <form id="formVacinacao">
+
+        <label>ID do dragão:</label>
+        <input type="number" id="idDragao" min="1" required>
+
+        <label>Nome da vacina:</label>
+        <input type="text" id="nomeVacina" required>
+
+        <label>Fabricante:</label>
+        <input type="text" id="fabricante">
+
+        <label>Lote:</label>
+        <input type="text" id="lote">
+
+        <label>Data de aplicação:</label>
+        <input type="date" id="dataAplicacao" required>
+
+        <label>Dose:</label>
+        <input type="text" id="dose" required>
+
+        <label>Responsável:</label>
+        <input type="text" id="responsavel">
+
+        <label>Data da próxima dose:</label>
+        <input type="date" id="dataProximaDose">
+
+        <label>Data de validade:</label>
+        <input type="date" id="dataValidade">
+
+        <label>Observações:</label>
+        <textarea id="observacoes"></textarea>
+
+        <button type="submit">Cadastrar vacinação</button>
+    </form>
+</section>
+
+<!-- Histórico de vacinações -->
+<section id="historico" hidden>
+    <h2>Histórico de vacinações</h2>
+    <div id="listaVacinacoes"></div>
+</section>
+
+<!-- Próximas doses -->
+<section id="proximas" hidden>
+    <h2>Próximas doses</h2>
+    <div id="listaProximas"></div>
+</section>
+
+<!-- Doses atrasadas -->
+<section id="atrasadas" hidden>
+    <h2>Doses atrasadas</h2>
+    <div id="listaAtrasadas"></div>
+</section>
 
     </main>
-
 
 <footer>
     <h2>🐉 Draconis</h2>
