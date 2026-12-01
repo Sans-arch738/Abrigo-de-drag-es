@@ -37,7 +37,7 @@ class PedidoController {
                 });
             }
 
-            // Verificar disponibilidade
+
             if (dragao.situacao !== 'Disponível para adoção') {
                 return res.status(400).json({
                     mensagem: 'Dragão indisponível para adoção.'
