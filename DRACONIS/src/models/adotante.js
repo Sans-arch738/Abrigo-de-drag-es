@@ -2,7 +2,7 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../database/sequelize.js';
 
-// O ID será criado automaticamente pelo Sequelize
+
 const Adotante = sequelize.define('Adotante', {
     nome: {
         type: DataTypes.STRING,
@@ -32,7 +32,7 @@ const Adotante = sequelize.define('Adotante', {
                     Date.UTC(ano, mes - 1, dia)
                 );
 
-                // Verifica se a data é válida
+
                 if (
                     !/^\d{4}-\d{2}-\d{2}$/.test(valor) ||
                     nascimento.getUTCFullYear() !== ano ||
@@ -47,7 +47,7 @@ const Adotante = sequelize.define('Adotante', {
                 const hoje = new Date();
                 let idade = hoje.getFullYear() - ano;
 
-                // Verifica se já fez aniversário
+          
                 if (
                     hoje.getMonth() + 1 < mes ||
                     (
