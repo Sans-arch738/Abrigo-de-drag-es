@@ -1,7 +1,7 @@
 
 import Adotante from '../models/adotante.js';
 
-// CREATE - Cadastrar um adotante
+
 async function cadastrarAdotante(req, res) {
     try {
         const adotante = await Adotante.create(req.body);
@@ -9,13 +9,19 @@ async function cadastrarAdotante(req, res) {
         return res.status(201).json(adotante);
 
     } catch (erro) {
+        console.error('Erro ao cadastrar adotante:', erro);
+
         return res.status(400).json({
-            erro: erro.message
+            erro: erro.message,
+            detalhes: erro.errors?.map(e => ({
+                campo: e.path,
+                mensagem: e.message
+            }))
         });
     }
 }
 
-// READ - Listar todos os adotantes
+
 async function listarAdotantes(req, res) {
     try {
         const adotantes = await Adotante.findAll();
@@ -29,7 +35,7 @@ async function listarAdotantes(req, res) {
     }
 }
 
-// READ - Buscar um adotante pelo ID
+
 async function buscarAdotante(req, res) {
     try {
         const adotante = await Adotante.findByPk(req.params.id);
@@ -49,7 +55,7 @@ async function buscarAdotante(req, res) {
     }
 }
 
-// UPDATE - Atualizar um adotante
+
 async function atualizarAdotante(req, res) {
     try {
         const adotante = await Adotante.findByPk(req.params.id);
@@ -71,7 +77,7 @@ async function atualizarAdotante(req, res) {
     }
 }
 
-// DELETE - Excluir um adotante
+
 async function excluirAdotante(req, res) {
     try {
         const adotante = await Adotante.findByPk(req.params.id);
@@ -95,7 +101,7 @@ async function excluirAdotante(req, res) {
     }
 }
 
-// Exportar as funções
+
 export {
     cadastrarAdotante,
     listarAdotantes,
