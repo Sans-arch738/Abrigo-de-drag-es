@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draconis — Pedidos de Adoção</title>
+  <!-- Reutiliza o CSS principal do grupo -->
+  <link rel="stylesheet" href="./CSS/style.css" />
+  <style>
+    /* Garante que o botão de cancelar fique escondido até clicar em "Editar" */
+    .oculto {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐉 Santuário Draconis</h1>
+    <nav>
+      <a href="./index.html">Início</a>
+      <a href="./pedidos.html">Pedidos de Adoção</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Formulário de Cadastro e Edição -->
+    <section>
+      <h2 id="titulo-form">Novo Pedido de Adoção</h2>
+
+      <form id="form-pedido">
+        <!-- Campo oculto usado para guardar o ID quando estiver editando -->
+        <input type="hidden" id="pedido-id" />
+
+        <div>
+          <label for="dragao-id">Dragão Desejado *</label>
+          <select id="dragao-id" required>
+            <option value="">Carregando dragões...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="adotante-id">Adotante Responsável *</label>
+          <select id="adotante-id" required>
+            <option value="">Carregando adotantes...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="data-pedido">Data do Pedido *</label>
+          <input type="date" id="data-pedido" required />
+        </div>
+
+        <div>
+          <label for="status">Andamento do Processo *</label>
+          <select id="status" required>
+            <option value="Em análise">Em análise</option>
+            <option value="Entrevista agendada">Entrevista agendada</option>
+            <option value="Aprovado">Aprovado</option>
+            <option value="Recusado">Recusado</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" rows="3" placeholder="Detalhes sobre a entrevista, habitat do adotante, etc."></textarea>
+        </div>
+
+        <div>
+          <button type="submit" id="btn-salvar">Registrar Pedido</button>
+          <button type="button" id="btn-cancelar" class="oculto">Cancelar Edição</button>
+        </div>
+      </form>
+    </section>
+
+    <hr />
+
+    <!-- Tabela de Listagem -->
+    <section>
+      <h2>Pedidos Registrados</h2>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Dragão</th>
+            <th>Adotante</th>
+            <th>Data do Pedido</th>
+            <th>Andamento</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-pedidos">
+
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="./JS/pedidos.js"></script>
+</body>
+</html>
