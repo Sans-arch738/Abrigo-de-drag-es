@@ -28,7 +28,7 @@ class PedidoAdocaoService {
     }
 
     async listar() {
-        // Quando a tabela 'adotantes' for criada no SQL, basta descomentar o segundo LEFT JOIN
+        
         const sql = `
             SELECT 
                 p.*,
